@@ -1,0 +1,20 @@
+# Render Blueprint — deploy do Projeto Carros API (tarefa 8: preparar publicação)
+# Documentação: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: projeto-carros-api
+    runtime: java
+    plan: free
+    buildCommand: mvn clean package -DskipTests
+    startCommand: java -jar target/projeto-carros-api-0.0.1-SNAPSHOT.jar
+    healthCheckPath: /v3/api-docs
+    envVars:
+      # Preencha no painel do Render com os dados do banco PostgreSQL criado no Render.
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xmx256m

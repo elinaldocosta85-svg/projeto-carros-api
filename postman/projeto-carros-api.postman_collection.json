@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "Projeto Carros API",
+    "description": "Coleção de testes dos endpoints da API REST de carros (tarefa 8 do Trello: testar no Postman). Use a variável baseUrl para alternar entre local e Render.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "POST - Cadastrar carro",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/api/carros",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "carros"]
+        },
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"marca\": \"Toyota\",\n  \"modelo\": \"Corolla\",\n  \"ano\": 2022,\n  \"placa\": \"ABC1234\",\n  \"cor\": \"Prata\",\n  \"preco\": 120000.00,\n  \"descricao\": \"Sedan completo, único dono.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET - Listar todos os carros",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/carros",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "carros"]
+        }
+      }
+    },
+    {
+      "name": "GET - Buscar carro por ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/carros/1",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "carros", "1"]
+        }
+      }
+    },
+    {
+      "name": "PUT - Editar carro",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "{{baseUrl}}/api/carros/1",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "carros", "1"]
+        },
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"marca\": \"Toyota\",\n  \"modelo\": \"Corolla XRS\",\n  \"ano\": 2023,\n  \"placa\": \"ABC1234\",\n  \"cor\": \"Preto\",\n  \"preco\": 135000.00,\n  \"descricao\": \"Sedan completo, revisado.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE - Excluir carro",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/carros/1",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "carros", "1"]
+        }
+      }
+    }
+  ]
+}
